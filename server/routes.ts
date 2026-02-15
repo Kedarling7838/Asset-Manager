@@ -44,7 +44,11 @@ export async function registerRoutes(
   app.post(api.bookings.create.path, async (req, res) => {
     if (!req.isAuthenticated()) return res.sendStatus(401);
     try {
-      const input = api.bookings.create.input.parse(req.body);
+      // Extend schema with coercion for robustness (dates come in as strings from forms)
+      const bodySchema = api.bookings.create.input.extend({
+        travelDate: z.coerce.date(),
+      });
+      const input = bodySchema.parse(req.body);
       const booking = await storage.createBooking({
         ...input,
         userId: req.user!.id,
@@ -113,6 +117,34 @@ async function seedDatabase() {
     permitInfo: "None",
   });
 
+  const mysuru = await storage.createDestination({
+    name: "Mysuru",
+    region: "Bayaluseeme",
+    description: "The City of Palaces, famous for the majestic Mysore Palace and the grand Dussehra celebrations.",
+    image: "https://images.unsplash.com/photo-1590733440916-2f1d957fc7a8?auto=format&fit=crop&q=80",
+    starRating: "4.7",
+    bestTime: "Oct - Mar",
+    nearestAirport: "Mysuru (MYQ)",
+    nearestRailway: "Mysuru Junction",
+    localLanguage: "Kannada",
+    vibe: "Royalty, Culture",
+    permitInfo: "None",
+  });
+
+  const murudeshwar = await storage.createDestination({
+    name: "Murudeshwar",
+    region: "Coastal",
+    description: "Home to the world's second-tallest Shiva statue, located right on the coast of the Arabian Sea.",
+    image: "https://images.unsplash.com/photo-1635327918825-70e6e73f8409?auto=format&fit=crop&q=80",
+    starRating: "4.6",
+    bestTime: "Nov - Feb",
+    nearestAirport: "Mangaluru (IXE)",
+    nearestRailway: "Murudeshwar",
+    localLanguage: "Kannada",
+    vibe: "Serenity, Coastal",
+    permitInfo: "None",
+  });
+
   await storage.createHotel({
     destinationId: coorg.id,
     name: "Coorg Wilderness Resort",
@@ -138,5 +170,14 @@ async function seedDatabase() {
     pricePerNight: 25000,
     rating: "5.0",
     image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80",
+  });
+
+  await storage.createHotel({
+    destinationId: mysuru.id,
+    name: "Radisson Blu Plaza",
+    location: "Mysuru City",
+    pricePerNight: 7500,
+    rating: "4.6",
+    image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80",
   });
 }
