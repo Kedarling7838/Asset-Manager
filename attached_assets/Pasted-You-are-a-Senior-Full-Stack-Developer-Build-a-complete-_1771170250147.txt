@@ -1,0 +1,174 @@
+You are a Senior Full-Stack Developer.
+
+Build a complete Karnataka Tourism Web Application using:
+
+Frontend: HTML, CSS, JavaScript, Bootstrap 5, Bootstrap Icons  
+Backend: Python Flask  
+Database: SQLite  
+
+The project must be fully runnable inside Replit.
+
+--------------------------------------------------
+CREATE PROJECT STRUCTURE
+--------------------------------------------------
+
+/karnataka_tourism
+ |-- app.py
+ |-- requirements.txt
+ |-- database.db
+ |-- /templates
+ |     base.html
+ |     index.html
+ |     login.html
+ |     register.html
+ |     destinations.html
+ |     destination_details.html
+ |     hotels.html
+ |     booking.html
+ |     user_dashboard.html
+ |     admin_dashboard.html
+ |
+ |-- /static
+       /css/style.css
+       /js/main.js
+       /images/
+       /videos/hero.mp4
+
+--------------------------------------------------
+AUTHENTICATION
+--------------------------------------------------
+
+- Register using only username and password  
+- No email field  
+- Password hashing  
+- Session-based login  
+- Roles: admin, user  
+- Logout feature  
+
+--------------------------------------------------
+GLOBAL NAVBAR (ALL PAGES)
+--------------------------------------------------
+
+Logo: Karnataka Tourism
+
+Menu:
+- Destinations (Coastal, Malnad, Bayaluseeme)
+- Experiences (Trekking, Scuba Diving, Coffee Plantations, Silk Weaving)
+- Plan Your Trip (Maps, Weather, Local Laws)
+- KSTDC Booking (Button)
+- Login/Register
+
+--------------------------------------------------
+HOME PAGE
+--------------------------------------------------
+
+- Fullscreen background video
+- Hero text overlay
+- World Switcher Toggle (Adventure | Royalty | Serenity)
+- Live Weather Cards:
+    Bengaluru
+    Mangaluru
+    Shivamogga
+- Featured Hidden Gems (cards)
+- Pagination
+
+--------------------------------------------------
+DESTINATIONS PAGE
+--------------------------------------------------
+
+Show cards with:
+- Image
+- Name
+- Region
+- Star Rating
+- View Details Button
+
+--------------------------------------------------
+DESTINATION DETAILS PAGE
+--------------------------------------------------
+
+- Image gallery
+- Quick Facts sidebar:
+   Best time
+   Nearest airport
+   Nearest railway
+   Local language tips
+- Vibe description
+- Permit info
+- Reviews with stars
+
+--------------------------------------------------
+HOTELS PAGE
+--------------------------------------------------
+
+Cards with:
+- Image
+- Name
+- Location
+- Price per night
+- Rating
+- Book Now
+
+--------------------------------------------------
+BOOKING MODULE
+--------------------------------------------------
+
+Form fields:
+- Username (from session)
+- Destination
+- Hotel
+- Travel date
+- Days
+- Total price
+
+--------------------------------------------------
+PAYMENT MODULE
+--------------------------------------------------
+
+Options:
+- UPI
+- Card
+- Net Banking
+
+After payment show SweetAlert2 success popup.
+
+--------------------------------------------------
+ADMIN DASHBOARD
+--------------------------------------------------
+
+- Add/Edit/Delete destinations
+- Add/Edit/Delete hotels
+- View bookings
+- View users
+
+--------------------------------------------------
+USER DASHBOARD
+--------------------------------------------------
+
+- My bookings
+- My reviews
+
+--------------------------------------------------
+EXTRA REQUIREMENTS
+--------------------------------------------------
+
+- Use Bootstrap for styling
+- Use SweetAlert2 for alerts
+- Pagination for long lists
+- Responsive design
+- Insert sample Karnataka places and hotels
+- Add comments to all files
+- Provide run instructions
+
+--------------------------------------------------
+OUTPUT FORMAT
+--------------------------------------------------
+
+1. requirements.txt
+2. app.py
+3. All HTML templates
+4. style.css
+5. main.js
+6. SQL table creation
+7. Sample data inserts
+8. Steps to run on Replit
