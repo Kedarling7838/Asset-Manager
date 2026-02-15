@@ -46,7 +46,8 @@ export const bookings = pgTable("bookings", {
   travelDate: timestamp("travel_date").notNull(),
   days: integer("days").notNull(),
   totalPrice: integer("total_price").notNull(),
-  status: text("status").default("confirmed").notNull(),
+  status: text("status").default("pending").notNull(), // Change default to pending
+  paymentMethod: text("payment_method"), // Added for payment tracking
   createdAt: timestamp("created_at").defaultNow(),
 });
 

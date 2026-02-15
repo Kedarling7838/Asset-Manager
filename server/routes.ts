@@ -52,8 +52,32 @@ export async function registerRoutes(
       const booking = await storage.createBooking({
         ...input,
         userId: req.user!.id,
+        status: "confirmed", // Mark as confirmed after payment "success"
       });
       res.status(201).json(booking);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json(err.errors);
+      }
+      throw err;
+    }
+  });
+
+  // Reviews
+  app.get("/api/destinations/:id/reviews", async (req, res) => {
+    const items = await storage.getReviews(Number(req.params.id));
+    res.json(items);
+  });
+
+  app.post("/api/reviews", async (req, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
+    try {
+      const input = insertReviewSchema.parse(req.body);
+      const review = await storage.createReview({
+        ...input,
+        userId: req.user!.id,
+      });
+      res.status(201).json(review);
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json(err.errors);

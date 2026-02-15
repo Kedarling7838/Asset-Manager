@@ -97,9 +97,29 @@ export const api = {
     create: {
       method: 'POST' as const,
       path: '/api/bookings' as const,
-      input: insertBookingSchema,
+      input: insertBookingSchema.extend({
+        paymentMethod: z.string().optional(),
+      }),
       responses: {
         201: z.custom<typeof bookings.$inferSelect>(),
+        400: errorSchemas.validation,
+      },
+    },
+  },
+  reviews: {
+    list: {
+      method: 'GET' as const,
+      path: '/api/destinations/:id/reviews' as const,
+      responses: {
+        200: z.array(z.custom<typeof reviews.$inferSelect & { user: { username: string } }>()),
+      },
+    },
+    create: {
+      method: 'POST' as const,
+      path: '/api/reviews' as const,
+      input: insertReviewSchema,
+      responses: {
+        201: z.custom<typeof reviews.$inferSelect>(),
         400: errorSchemas.validation,
       },
     },
